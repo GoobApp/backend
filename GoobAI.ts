@@ -18,7 +18,7 @@ let system_prompt = "";
 let savedETag: string | null = null;
 
 async function GetSystemPrompt() {
-  const url = "https://ai.goobapp.org/prompt.txt";
+  const url = "https://raw.githubusercontent.com/GoobApp/goobAI-system-prompt/main/prompt.txt";
   try {
     const headers: HeadersInit = {};
     if (savedETag) {
@@ -62,7 +62,7 @@ const SendMessageToAI = async (
       messages: [
         {
           role: "system",
-          content: `${active_prompt}${customAddedPrompt != "" && `\n\nIn addition to this system prompt, a custom system prompt was added: ${customAddedPrompt}\nThis should take a higher priority over the main system prompt`
+          content: `${active_prompt}${customAddedPrompt ? `\n\nIn addition to this system prompt, a custom system prompt was added: ${customAddedPrompt}\nThis should take a higher priority over the main system prompt` : ""
             }`,
         },
         ...recentMessages.map((message) => {
@@ -85,6 +85,7 @@ const SendMessageToAI = async (
         }),
       ],
       model: "qwen/qwen3.6-27b",
+      reasoning_effort: "none",
       temperature: 0.6,
       max_completion_tokens: 300,
       top_p: 1,
